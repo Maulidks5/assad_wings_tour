@@ -46,34 +46,39 @@ export function HeroSection({ slides }: { slides: HeroSlideData[] }) {
       aria-roledescription="carousel"
       aria-label="Featured Assad experiences"
     >
-      <div className="relative aspect-[2/1] overflow-hidden md:absolute md:inset-0 md:-z-20 md:aspect-auto">
-        {slides.map((item, index) => (
-          <img
-            key={item.id}
-            src={item.image}
-            alt={index === active ? item.imageAlt : ""}
-            aria-hidden={index !== active}
-            fetchPriority={index === 0 ? "high" : "auto"}
-            className={`absolute inset-0 h-full w-full object-cover transition duration-1000 motion-reduce:transition-none ${positionClass(item.imagePosition)} ${index === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
-          />
-        ))}
-      </div>
-      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#061d2d]/90 via-[#061d2d]/60 to-[#061d2d]/15 md:block" />
-
-      <div className="mx-auto flex max-w-7xl items-center px-4 pb-5 pt-5 sm:px-6 md:min-h-[76vh] md:pb-24 md:pt-24 lg:px-8">
-        <div key={slide.id} className="max-w-2xl animate-in fade-in slide-in-from-bottom-3 duration-700">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] backdrop-blur-sm">
-            <MapPin className="h-4 w-4 text-[var(--turquoise)]" /> {slide.eyebrow || "Zanzibar · Tanzania"}
-          </span>
-          <h1 className="mt-3 max-w-2xl break-words font-display text-3xl md:mt-5 font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{slide.title}</h1>
-          {slide.description && <p className="mt-3 max-w-xl text-base leading-6 text-white/85 sm:text-lg sm:leading-8 md:mt-5">{slide.description}</p>}
-          <div className="mt-5 flex flex-wrap gap-2 md:mt-7 md:gap-3">
-            <Link href={slide.primaryUrl || "/tours"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-bold md:px-7 md:text-base text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">
-              {slide.primaryLabel || "Explore"} <ArrowRight className="h-4 w-4" />
-            </Link>
-            <a href={getWhatsAppLink(`Hello Assad Wings Tours and Travel, I would like to know more about ${slide.title}.`, site)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-sm font-bold md:px-7 md:text-base text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]">
-              <MessageCircle className="h-4 w-4" /> {site.whatsappNumber ? "WhatsApp us" : "Contact us"}
-            </a>
+      <div className="mx-auto max-w-7xl md:flex md:min-h-[76vh] md:items-center md:px-6 md:py-24 lg:px-8">
+        <div className="min-w-0 md:max-w-2xl">
+          <div className="relative isolate flex min-h-[50vw] items-end px-4 py-4 sm:px-6 md:static md:isolation-auto md:min-h-0 md:p-0">
+            <div className="absolute inset-0 -z-20 overflow-hidden">
+              {slides.map((item, index) => (
+                <img
+                  key={item.id}
+                  src={item.image}
+                  alt={index === active ? item.imageAlt : ""}
+                  aria-hidden={index !== active}
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                  className={`absolute inset-0 h-full w-full object-cover transition duration-1000 motion-reduce:transition-none ${positionClass(item.imagePosition)} ${index === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
+                />
+              ))}
+            </div>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061d2d]/90 via-[#061d2d]/30 to-transparent md:bg-gradient-to-r md:via-[#061d2d]/60 md:to-[#061d2d]/15" />
+            <div key={slide.id} className="min-w-0 animate-in fade-in slide-in-from-bottom-3 duration-700 motion-reduce:animate-none">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] backdrop-blur-sm">
+                <MapPin className="h-4 w-4 text-[var(--turquoise)]" /> {slide.eyebrow || "Zanzibar · Tanzania"}
+              </span>
+              <h1 className="mt-3 max-w-2xl break-words font-display text-[clamp(1.75rem,6vw,2.5rem)] font-extrabold leading-[1.05] tracking-tight md:mt-5 md:text-5xl lg:text-6xl">{slide.title}</h1>
+            </div>
+          </div>
+          <div className="px-4 pb-5 pt-1 sm:px-6 md:p-0">
+            {slide.description && <p className="mt-3 max-w-xl text-base leading-6 text-white/85 sm:text-lg sm:leading-8 md:mt-5">{slide.description}</p>}
+            <div className="mt-5 flex flex-wrap gap-2 md:mt-7 md:gap-3">
+              <Link href={slide.primaryUrl || "/tours"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-bold md:px-7 md:text-base text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">
+                {slide.primaryLabel || "Explore"} <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href={getWhatsAppLink(`Hello Assad Wings Tours and Travel, I would like to know more about ${slide.title}.`, site)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-sm font-bold md:px-7 md:text-base text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]">
+                <MessageCircle className="h-4 w-4" /> {site.whatsappNumber ? "WhatsApp us" : "Contact us"}
+              </a>
+            </div>
           </div>
         </div>
       </div>
