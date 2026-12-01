@@ -9,10 +9,12 @@ use App\Models\TourCategory;
 use App\Support\WebImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 class TourController extends Controller
 {
@@ -105,7 +107,7 @@ class TourController extends Controller
                 ]),
             ],
             'categories' => TourCategory::query()
-                ->where('is_active', true)
+                ->where(fn ($query) => $query->where('is_active', true)->orWhereKey($tour->tour_category_id))
                 ->orderBy('sort_order')
                 ->get(['id', 'name']),
         ]);
@@ -134,14 +136,31 @@ class TourController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_popular'] = $request->boolean('is_popular');
         $data['is_published'] = $request->boolean('is_published');
+        $data['minimum_age'] ??= 0;
+        $data['difficulty'] ??= 'Easy';
         $data = $this->normalisePricing($request, $data);
         $data['sort_order'] = ((int) Tour::query()->max('sort_order')) + 1;
+        $data['cover_image_path'] = $data['experience_type'] === 'safari'
+            ? '/images/experiences/assad-hero-safari.webp'
+            : '/images/experiences/hero-zanzibar.webp';
 
-        $tour = Tour::query()->create($data);
+        $path = null;
+        try {
+            $tour = DB::transaction(function () use ($request, $images, $data, &$path): Tour {
+                $tour = Tour::query()->create($data);
 
-        if ($request->hasFile('cover_image')) {
-            $path = $images->store($request->file('cover_image'), "tours/{$tour->id}");
-            $tour->update(['cover_image_path' => '/storage/'.$path]);
+                if ($request->hasFile('cover_image')) {
+                    $path = $images->store($request->file('cover_image'), "tours/{$tour->id}");
+                    $tour->update(['cover_image_path' => '/storage/'.$path]);
+                }
+
+                return $tour;
+            });
+        } catch (Throwable $error) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $error;
         }
 
         return to_route('admin.tours.edit', $tour)->with('success', 'Tour created. You can now add highlights, itinerary and gallery images.');
@@ -153,20 +172,34 @@ class TourController extends Controller
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_popular'] = $request->boolean('is_popular');
         $data['is_published'] = $request->boolean('is_published');
+        $data['minimum_age'] ??= 0;
+        $data['difficulty'] ??= 'Easy';
         $data = $this->normalisePricing($request, $data);
 
-        if ($request->hasFile('cover_image')) {
-            if (Str::startsWith((string) $tour->cover_image_path, '/storage/')) {
-                Storage::disk('public')->delete(Str::after($tour->cover_image_path, '/storage/'));
-            }
+        $path = $request->hasFile('cover_image')
+            ? $images->store($request->file('cover_image'), "tours/{$tour->id}")
+            : null;
 
-            $path = $images->store($request->file('cover_image'), "tours/{$tour->id}");
-            $data['cover_image_path'] = '/storage/'.$path;
+        try {
+            [$updatedTour, $oldPath] = DB::transaction(function () use ($tour, $data, $path): array {
+                $current = Tour::query()->lockForUpdate()->findOrFail($tour->id);
+                $oldPath = $current->cover_image_path;
+                $current->update($path ? $data + ['cover_image_path' => '/storage/'.$path] : $data);
+
+                return [$current, $path ? $oldPath : null];
+            }, 3);
+        } catch (Throwable $error) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+            throw $error;
         }
 
-        $tour->update($data);
+        if ($oldPath && Str::startsWith($oldPath, "/storage/tours/{$tour->id}/")) {
+            Storage::disk('public')->delete(Str::after($oldPath, '/storage/'));
+        }
 
-        return to_route('admin.tours.edit', $tour)->with('success', 'Tour updated successfully.');
+        return to_route('admin.tours.edit', $updatedTour)->with('success', 'Tour updated successfully.');
     }
     private function normalisePricing(Request $request, array $data): array
     {

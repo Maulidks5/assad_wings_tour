@@ -24,7 +24,7 @@ export function Navbar() {
 
     return (
         <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur-xl">
-            <div className="bg-[var(--ocean)] text-white">
+            <div className="hidden bg-[var(--ocean)] text-white sm:block">
                 <div className="mx-auto flex h-9 max-w-7xl items-center justify-between gap-4 px-4 text-[11px] font-semibold sm:px-6 lg:px-8">
                     <div className="flex min-w-0 items-center gap-4 sm:gap-6">
                         <span className="hidden items-center gap-1.5 sm:inline-flex"><MapPin className="h-3.5 w-3.5 text-[var(--turquoise)]" />{site.location}</span>
@@ -37,7 +37,7 @@ export function Navbar() {
                     </div>
                 </div>
             </div>
-            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex h-16 max-w-7xl sm:h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
                 <Link to="/" className="flex items-center">
                     <img src={site.logoPath} alt={site.name} className="h-11 w-auto max-w-48 object-contain object-left sm:h-12 sm:max-w-56" />
                 </Link>
@@ -48,12 +48,13 @@ export function Navbar() {
                     <Link to="/contact" className="rounded-full bg-[var(--ocean)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary">Plan your trip</Link>
                     {social.map((item) => <SocialIcon key={item.label} {...item} />)}
                 </div>
-                <button type="button" aria-label="Open menu" onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 text-slate-800 lg:hidden">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+                <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls={open ? "mobile-navigation" : undefined} onClick={() => setOpen(!open)} className="grid h-11 w-11 place-items-center rounded-full bg-slate-100 text-slate-800 lg:hidden">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
             </div>
             {open && (
-                <div className="border-t border-slate-100 bg-white px-4 py-5 lg:hidden">
+                <div id="mobile-navigation" className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-slate-100 bg-white px-4 py-3 sm:max-h-[calc(100dvh-7.25rem)] lg:hidden">
                     <nav className="mx-auto grid max-w-7xl gap-1">
                         {links.map((link) => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="rounded-xl px-4 py-3 text-base font-bold text-slate-700 hover:bg-slate-50">{link.label}</Link>)}
+                        {site.phone && <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 rounded-xl px-4 py-3 text-base font-bold text-slate-700 hover:bg-slate-50 sm:hidden"><Phone className="h-4 w-4" /> Call us</a>}
                     </nav>
                     {social.length > 0 && <div className="mx-auto mt-4 flex max-w-7xl items-center gap-2 border-t border-slate-100 px-2 pt-4" aria-label="Social media">
                         {social.map((item) => <SocialIcon key={item.label} {...item} />)}

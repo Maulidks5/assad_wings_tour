@@ -10,6 +10,7 @@ use App\Http\Controllers\TransportController;
 use App\Http\Controllers\TransportVoucherController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\SafariRequestController;
+use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -79,6 +80,8 @@ Route::middleware('guest')->group(function () {
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin', 'admin.session'])->group(function () {
     Route::get('/', DashboardController::class)->name('dashboard');
+    Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
+    Route::patch('/account', [AccountController::class, 'update'])->middleware('throttle:10,1')->name('account.update');
     Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
     Route::get('/bookings', [AdminBookingController::class, 'index'])->name('bookings.index');
     Route::get('/bookings/{booking}', [AdminBookingController::class, 'show'])->name('bookings.show');

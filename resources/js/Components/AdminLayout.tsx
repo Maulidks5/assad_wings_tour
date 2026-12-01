@@ -54,6 +54,7 @@ export function AdminLayout({ title, children }: { title: string; children: Reac
     {
       label: "System",
       links: [
+        { label: "My account", href: "/admin/account", icon: UserRound },
         { label: "Site settings", href: "/admin/cms/settings?section=general", icon: Settings2 },
         ...(auth.user?.canManageUsers ? [{ label: "Admin users", href: "/admin/users", icon: UsersRound }] : []),
       ],

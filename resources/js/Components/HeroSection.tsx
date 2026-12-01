@@ -38,7 +38,7 @@ export function HeroSection({ slides }: { slides: HeroSlideData[] }) {
 
   return (
     <section
-      className="relative isolate min-h-[78vh] overflow-hidden bg-[var(--ocean)] text-white md:min-h-[76vh]"
+      className="relative isolate overflow-hidden bg-[var(--ocean)] text-white md:min-h-[76vh]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -46,43 +46,45 @@ export function HeroSection({ slides }: { slides: HeroSlideData[] }) {
       aria-roledescription="carousel"
       aria-label="Featured Assad experiences"
     >
-      {slides.map((item, index) => (
-        <img
-          key={item.id}
-          src={item.image}
-          alt={index === active ? item.imageAlt : ""}
-          aria-hidden={index !== active}
-          fetchPriority={index === 0 ? "high" : "auto"}
-          className={`absolute inset-0 -z-20 h-full w-full object-cover transition duration-1000 ${positionClass(item.imagePosition)} ${index === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
-        />
-      ))}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#061d2d]/90 via-[#061d2d]/60 to-[#061d2d]/15 max-md:bg-gradient-to-t max-md:from-[#061d2d]/95 max-md:via-[#061d2d]/50 max-md:to-[#061d2d]/15" />
+      <div className="relative aspect-[2/1] overflow-hidden md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+        {slides.map((item, index) => (
+          <img
+            key={item.id}
+            src={item.image}
+            alt={index === active ? item.imageAlt : ""}
+            aria-hidden={index !== active}
+            fetchPriority={index === 0 ? "high" : "auto"}
+            className={`absolute inset-0 h-full w-full object-cover transition duration-1000 motion-reduce:transition-none ${positionClass(item.imagePosition)} ${index === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"}`}
+          />
+        ))}
+      </div>
+      <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#061d2d]/90 via-[#061d2d]/60 to-[#061d2d]/15 md:block" />
 
-      <div className="mx-auto flex min-h-[78vh] max-w-7xl items-center px-4 pb-24 pt-24 sm:px-6 md:min-h-[76vh] lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center px-4 pb-5 pt-5 sm:px-6 md:min-h-[76vh] md:pb-24 md:pt-24 lg:px-8">
         <div key={slide.id} className="max-w-2xl animate-in fade-in slide-in-from-bottom-3 duration-700">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/15 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] backdrop-blur-sm">
             <MapPin className="h-4 w-4 text-[var(--turquoise)]" /> {slide.eyebrow || "Zanzibar · Tanzania"}
           </span>
-          <h1 className="mt-5 max-w-2xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{slide.title}</h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-white/82 sm:text-lg sm:leading-8">{slide.description}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={slide.primaryUrl || "/tours"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-7 font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">
+          <h1 className="mt-3 max-w-2xl break-words font-display text-3xl md:mt-5 font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">{slide.title}</h1>
+          {slide.description && <p className="mt-3 max-w-xl text-base leading-6 text-white/85 sm:text-lg sm:leading-8 md:mt-5">{slide.description}</p>}
+          <div className="mt-5 flex flex-wrap gap-2 md:mt-7 md:gap-3">
+            <Link href={slide.primaryUrl || "/tours"} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 text-sm font-bold md:px-7 md:text-base text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-110">
               {slide.primaryLabel || "Explore"} <ArrowRight className="h-4 w-4" />
             </Link>
-            <a href={getWhatsAppLink(`Hello Assad Wings Tours and Travel, I would like to know more about ${slide.title}.`, site)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-7 font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]">
+            <a href={getWhatsAppLink(`Hello Assad Wings Tours and Travel, I would like to know more about ${slide.title}.`, site)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 text-sm font-bold md:px-7 md:text-base text-white backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]">
               <MessageCircle className="h-4 w-4" /> {site.whatsappNumber ? "WhatsApp us" : "Contact us"}
             </a>
           </div>
         </div>
       </div>
 
-      {slides.length > 1 && <div className="absolute inset-x-0 bottom-6 z-10 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex gap-2" role="tablist" aria-label="Choose featured experience">
-          {slides.map((item, index) => <button key={item.id} type="button" onClick={() => goTo(index)} aria-label={`Show slide ${index + 1}: ${item.title}`} aria-current={index === active} className={`h-2 rounded-full transition-all ${index === active ? "w-8 bg-[var(--turquoise)]" : "w-2 bg-white/55 hover:bg-white"}`} />)}
+      {slides.length > 1 && <div className="relative z-10 mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 pb-5 sm:px-6 md:absolute md:inset-x-0 md:bottom-6 md:pb-0 lg:px-8">
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Choose featured experience">
+          {slides.map((item, index) => <button key={item.id} type="button" onClick={() => goTo(index)} aria-label={`Show slide ${index + 1}: ${item.title}`} aria-current={index === active} className="grid h-11 w-8 place-items-center rounded-full sm:w-10"><span className={`h-2 rounded-full transition-all ${index === active ? "w-6 bg-[var(--turquoise)]" : "w-2 bg-white/55"}`} /></button>)}
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous slide" className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-black/15 backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]"><ArrowLeft className="h-4 w-4" /></button>
-          <button type="button" onClick={() => goTo(active + 1)} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full border border-white/30 bg-black/15 backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]"><ArrowRight className="h-4 w-4" /></button>
+          <button type="button" onClick={() => goTo(active - 1)} aria-label="Previous slide" className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-black/15 backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]"><ArrowLeft className="h-4 w-4" /></button>
+          <button type="button" onClick={() => goTo(active + 1)} aria-label="Next slide" className="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-black/15 backdrop-blur-sm transition hover:bg-white hover:text-[var(--ocean)]"><ArrowRight className="h-4 w-4" /></button>
         </div>
       </div>}
     </section>

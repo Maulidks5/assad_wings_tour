@@ -26,6 +26,7 @@ class HomeController extends Controller
             'heroSlides' => HeroSlide::query()
                 ->where('is_active', true)
                 ->orderBy('sort_order')
+                ->orderBy('id')
                 ->limit(5)
                 ->get()
                 ->map(fn (HeroSlide $slide): array => [

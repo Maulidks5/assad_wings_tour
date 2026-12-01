@@ -101,6 +101,7 @@ export default function CreateTour({ categories, defaultType, defaultCategoryId 
             </div>
           </section>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-800"><Sparkles className="mb-2 h-5 w-5" />New tours start as drafts unless “Publish immediately” is enabled.</div>
+          {!categories.length && <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Create an active <Link href="/admin/cms/categories" className="font-bold underline">tour category</Link> before adding a tour.</p>}
           <button disabled={processing || !categories.length} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--ocean)] px-6 py-3.5 text-sm font-bold text-white disabled:opacity-50"><Save className="h-4 w-4" />{processing ? "Creating…" : `Create ${isSafari ? "safari" : "tour"}`}</button>
         </aside>
       </form>
