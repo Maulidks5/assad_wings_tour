@@ -364,11 +364,11 @@ class DatabaseSeeder extends Seeder
 
         \App\Models\HeroSlide::query()->update(['is_active' => false]);
         foreach ([
-            ['Nungwi · Zanzibar','Beautiful Zanzibar','White sand, turquoise water and unforgettable island moments.','/images/experiences/zola-hero-beach-v2.webp','White sand, turquoise water and a traditional dhow in Zanzibar','center','Explore Zanzibar','/tours'],
-            ['Tanzania Safari','Wild Tanzania','Meet Tanzania’s wildlife on a safari made simple.','/images/experiences/zola-hero-safari-v2.webp','Elephant family crossing the Tanzania savannah','center','Explore Safaris','/safaris'],
-            ['Culture & Heritage','Real Zanzibar','Discover Stone Town, island spices and local stories.','/images/experiences/zola-hero-culture-v2.webp','Historic Stone Town alley with a traditional carved Zanzibar door','center','Explore Culture','/tours?category=culture-heritage'],
-            ['Jozani Forest','Wild Jozani','Meet Zanzibar’s rare red colobus monkeys.','/images/experiences/zola-hero-jozani-v2.webp','Zanzibar red colobus monkey in the green Jozani Forest','center','Explore Jozani','/tours/jozani-forest'],
-            ['Zanzibar Spices','Taste Zanzibar','See, smell and discover the island’s famous spices.','/images/experiences/zola-hero-spice-v2.webp','Fresh cloves, cinnamon and cardamom at a Zanzibar spice farm','center','Explore Spice Tour','/tours/spice-tour'],
+            ['Nungwi · Zanzibar','Beautiful Zanzibar','White sand, turquoise water and unforgettable island moments.','/images/experiences/assad-hero-beach.webp','White sand, turquoise water and a traditional dhow in Zanzibar','center','Explore Zanzibar','/tours'],
+            ['Tanzania Safari','Wild Tanzania','Meet Tanzania’s wildlife on a safari made simple.','/images/experiences/assad-hero-safari.webp','Elephant family crossing the Tanzania savannah','center','Explore Safaris','/safaris'],
+            ['Culture & Heritage','Real Zanzibar','Discover Stone Town, island spices and local stories.','/images/experiences/assad-hero-culture.webp','Historic Stone Town alley with a traditional carved Zanzibar door','center','Explore Culture','/tours?category=culture-heritage'],
+            ['Jozani Forest','Wild Jozani','Meet Zanzibar’s rare red colobus monkeys.','/images/experiences/assad-hero-jozani.webp','Zanzibar red colobus monkey in the green Jozani Forest','center','Explore Jozani','/tours/jozani-forest'],
+            ['Zanzibar Spices','Taste Zanzibar','See, smell and discover the island’s famous spices.','/images/experiences/assad-hero-spice.webp','Fresh cloves, cinnamon and cardamom at a Zanzibar spice farm','center','Explore Spice Tour','/tours/spice-tour'],
         ] as $index => [$eyebrow,$title,$description,$image_path,$image_alt,$image_position,$primary_label,$primary_url]) {
             \App\Models\HeroSlide::query()->updateOrCreate(['title' => $title], compact('eyebrow','description','image_path','image_alt','image_position','primary_label','primary_url') + ['secondary_label' => null, 'secondary_url' => null, 'sort_order' => $index + 1, 'is_active' => true]);
         }
