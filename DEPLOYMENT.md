@@ -4,7 +4,7 @@
 
 - Confirm the website hostname and enable SSL in cPanel. Set the site's document root to the project's `public` directory. If cPanel locks the main domain to `public_html`, ask the hosting provider to point it to `public`.
 - Select PHP 8.4.1 or later for both the website and CLI. Enable `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `dom`, `curl`, `iconv`, `gd` and `zip`. Composer checks the remaining requirements from the lock file.
-- Create a fresh production MySQL database and database user in cPanel. Grant privileges on that database and use the full cPanel-prefixed names. Seed a fresh catalog or arrange a separate content import if the local catalog has been edited.
+- The existing production database is `assadtours_db`, with cPanel user `assadtours_user`. It already has an imported schema. Back it up before deployment and verify that imported administrator accounts are intended for production.
 
 ## First deployment
 
@@ -24,14 +24,45 @@
    install -m 600 deploy/env.production.example ~/.assad-wings.env
    ```
 
-3. Edit `~/.assad-wings.env`. Set the actual HTTPS `APP_URL`, MySQL credentials, office mailbox password and first admin email and password. Keep `APP_KEY` blank for the first deployment. The script will generate it and save it in the application's production `.env`.
-4. Run the deployment. Use the seed option only for a fresh installation that should start with the included catalog and a new owner account.
+3. Edit `~/.assad-wings.env`. Set the following deployment values, then add the database and mailbox passwords directly on the server. Remove the sample `ADMIN_EMAIL` and `ADMIN_PASSWORD` lines for the imported database. If this is a new application environment, leave `APP_KEY` blank. Preserve the existing key if the application has already run in production.
 
-   ```bash
-   bash deploy/cpanel-deploy.sh --seed-initial-catalog
+   ```dotenv
+   APP_URL=https://assadtours.com
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_DATABASE=assadtours_db
+   DB_USERNAME=assadtours_user
    ```
 
-   Set `CPANEL_PHP_BIN` or `CPANEL_COMPOSER_BIN` if cPanel uses different paths. On subsequent deployments, run `git pull --ff-only origin main`, then run the deployment script without the seed option. Preserve the production `.env` and its app key and back up the database and `storage/app/public` before updating. If changing an environment value later, edit the application's production `.env` and rerun the deployment script so the config cache is rebuilt.
+4. Run the deployment using the imported database.
+
+   ```bash
+   bash deploy/cpanel-deploy.sh
+   ```
+
+   The `--seed-initial-catalog` option is for an empty database. Set `CPANEL_PHP_BIN` or `CPANEL_COMPOSER_BIN` if your host uses different paths. If changing environment values later, edit the application's production `.env` and rerun the deployment script to refresh the config cache.
+
+## Publish future updates
+
+On your Mac, review `git status --short` and `git diff` from the project folder. The script rebuilds the frontend, stages all non-ignored changes, commits them, and pushes `main`.
+
+```bash
+bash scripts/git-push-update.sh "Describe the update"
+```
+
+On cPanel, back up `assadtours_db` and uploaded files under `storage/app/public` before applying the update. Run the following from the existing production checkout:
+
+```bash
+cd /home/assadtours/repositories/assad-wings
+bash deploy/cpanel-update.sh
+```
+
+If the update script itself has not reached cPanel yet, bootstrap it with one fast-forward pull:
+
+```bash
+git pull --ff-only origin main
+bash deploy/cpanel-deploy.sh
+```
 
 ## Background mail delivery
 
