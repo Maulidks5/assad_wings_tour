@@ -1,5 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
-import { ArrowRight, Building2, BusFront, Compass, MapPinned, MessageCircle, Plane, TentTree } from "lucide-react";
+import { ArrowRight, Building2, BusFront, Compass, MapPinned, MessageCircle, TentTree } from "lucide-react";
 import { Navbar } from "@/Components/Navbar";
 import { Footer } from "@/Components/Footer";
 import { TourCard } from "@/Components/TourCard";
@@ -16,7 +16,7 @@ export default function HomePage({ tours, safaris, heroSlides, testimonials, par
         { title: "Zanzibar Tours", text: "Ocean, culture and island moments.", image: "/images/experiences/zola-service-zanzibar-v2.webp", href: "/tours", action: "Explore tours" },
         { title: "Tanzania Safaris", text: "Wildlife journeys made simple.", image: "/images/experiences/zola-service-safari-v2.webp", href: "/safaris", action: "View safaris" },
         { title: "Private Transfers", text: "Easy airport and hotel transfers.", image: "/images/experiences/zola-service-transfer-v2.webp", href: "/transfers", action: "Book transfer" },
-        { title: "Flights & Air Tickets", text: "Domestic and international flight quotes.", image: null, href: "/flights", action: "Request a quote" },
+        { title: "Flights & Air Tickets", text: "Domestic and international flight quotes.", image: "/images/experiences/assad-service-flights.webp", href: "/flights", action: "Request a quote" },
     ];
     const partnerIcons:{[key:string]:typeof Building2}={hotel:Building2,guide:MapPinned,camp:TentTree,transport:BusFront,company:Building2};
 
@@ -27,7 +27,7 @@ export default function HomePage({ tours, safaris, heroSlides, testimonials, par
             <HeroSection slides={heroSlides} />
             <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
                 <div className="text-center"><p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--accent)]">Our services</p><h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Choose how you want to explore</h2></div>
-                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{services.map(service => <Link key={service.title} href={service.href} className="group relative isolate min-h-72 overflow-hidden rounded-2xl bg-[var(--ocean)] text-white shadow-sm">{service.image ? <img src={service.image} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <Plane aria-hidden="true" className="absolute -right-3 top-2 h-44 w-44 -rotate-12 text-white/20" strokeWidth={0.8} />}<span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061d2d]/95 via-[#061d2d]/35 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-6"><h3 className="text-2xl font-extrabold">{service.title}</h3><p className="mt-2 text-sm leading-6 text-white/75">{service.text}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--turquoise)]">{service.action}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></div></Link>)}</div>
+                <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{services.map(service => <Link key={service.title} href={service.href} className="group relative isolate min-h-72 overflow-hidden rounded-2xl bg-[var(--ocean)] text-white shadow-sm"><img src={service.image} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-500 group-hover:scale-105" /><span className="absolute inset-0 -z-10 bg-gradient-to-t from-[#061d2d]/95 via-[#061d2d]/35 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-6"><h3 className="text-2xl font-extrabold">{service.title}</h3><p className="mt-2 text-sm leading-6 text-white/75">{service.text}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[var(--turquoise)]">{service.action}<ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></div></Link>)}</div>
             </section>
             <section className="bg-slate-50"><div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-[var(--accent)]">Zanzibar experiences</p><h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Our most-loved tours</h2><p className="mt-3 max-w-xl text-slate-500">Choose a simple island experience and contact us when you are ready.</p></div><Link href="/tours" className="inline-flex items-center gap-2 font-bold text-[var(--ocean)]">View all tours <ArrowRight className="h-4 w-4" /></Link></div>
